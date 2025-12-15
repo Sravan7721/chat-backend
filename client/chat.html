@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat Room</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body class="bg-gray-100">
+
+<div class="max-w-4xl mx-auto mt-6 bg-white rounded shadow">
+  <div class="p-4 bg-indigo-600 text-white font-bold">
+    Live Chat Room
+  </div>
+
+  <div id="messages" class="p-4 h-80 overflow-y-scroll"></div>
+
+  <p id="typing" class="text-sm text-gray-500 px-4"></p>
+
+  <div class="flex p-4 gap-2">
+    <input id="msg" class="flex-1 border p-2 rounded" placeholder="Type message..." />
+    <button onclick="send()" class="bg-green-600 text-white px-4 rounded">
+      Send
+    </button>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
