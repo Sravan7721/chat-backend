@@ -1,4 +1,11 @@
-const socket = io("http://localhost:5000");
+const API_URL =
+  window.location.hostname === "localhost"
+    ? "http://localhost:5000"
+    : "https://chat-backend-p2wv.onrender.com";
+
+
+const socket = io(API_URL);
+
 
 const username = localStorage.getItem("username");
 const room = "general";

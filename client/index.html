@@ -25,13 +25,18 @@
   </div>
 
 <script>
+const API_URL =
+  window.location.hostname === "localhost"
+    ? "http://localhost:5000"
+    : "https://chat-backend-p2wv.onrender.com";
+
 async function login() {
   const username = document.getElementById("username").value;
   const password = document.getElementById("password").value;
   const errorEl = document.getElementById("error");
 
   try {
-    const res = await fetch("http://localhost:5000/auth/login", {
+    const res = await fetch(`${API_URL}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password })
@@ -50,7 +55,7 @@ async function login() {
     window.location.href = "chat.html";
 
   } catch (err) {
-    errorEl.innerText = "Backend server not running";
+    errorEl.innerText = "Backend server not reachable";
   }
 }
 </script>

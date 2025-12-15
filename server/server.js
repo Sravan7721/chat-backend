@@ -12,11 +12,15 @@ const app = express();
 const server = http.createServer(app);
 
 const io = socketIO(server, {
-  cors: { origin: "*" }
+  cors: {
+    origin: "*",
+    methods: ["GET", "POST"]
+  }
 });
 
 mongoose.connect(process.env.MONGO_URL)
-  .then(() => console.log("MongoDB Connected"));
+  .then(() => console.log("MongoDB Connected"))
+  .catch(err => console.error(err));
 
 app.use(cors());
 app.use(express.json());
@@ -24,6 +28,7 @@ app.use("/auth", authRoutes);
 
 socketHandler(io);
 
-server.listen(5000, () =>
-  console.log("Server running on port 5000")
+const PORT = process.env.PORT || 5000;
+server.listen(PORT, () =>
+  console.log(`Server running on port ${PORT}`)
 );
